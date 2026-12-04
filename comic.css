@@ -1,0 +1,120 @@
+/* The Awakening: one comic page you scroll. Three inks only: paper, black, red.
+   Every scene is a tall section with a pinned, screen-high .stage inside; comic.js moves the stage's layers. */
+:root { color-scheme: only light; --paper: #f6efdf; --ink: #0b0808; --red: #d4161e; --pad: clamp(12px, 2vw, 34px); --line: clamp(4px, .36vw, 8px); --under: calc(100lvh - 100svh) }
+* { box-sizing: border-box; margin: 0 }
+body { background: var(--ink); color: var(--ink); font: 800 clamp(15px, 1.35vw, 26px)/1.25 Archivo, "Arial Black", sans-serif; font-stretch: 125%; text-transform: uppercase; overflow-x: clip; -webkit-tap-highlight-color: transparent }
+img { display: block }
+section { position: relative; content-visibility: auto; height: calc(var(--len) * 1vh); height: calc(var(--len) * 1lvh) }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden }
+.stage > *, .panel > * { position: absolute }
+.red { background: var(--red) } .black { background: var(--ink) } .paper { background: var(--paper) }
+
+/* Lettering: caption boxes, sound words, big titles */
+.cap { z-index: 5; top: 78px; left: 14px; white-space: pre; padding: .6em .95em; background: var(--paper); border: var(--line) solid var(--ink); opacity: 0; transform: scale(.7) rotate(-4deg); transition: transform .22s cubic-bezier(.2, 1.7, .4, 1), opacity .08s }
+.cap.right { left: auto; right: 14px }
+.stage > .cap { margin: var(--pad) }
+#hits { top: auto; bottom: 14px }
+.cap.on { opacity: 1; transform: none }
+h1, h2, .sfx { font-weight: 900; line-height: .84; letter-spacing: -.035em; color: var(--paper); -webkit-text-stroke: .13em var(--ink); paint-order: stroke fill; text-align: center }
+h1 small, h2 small { display: block; font-size: .34em; line-height: 1.1; letter-spacing: 0; -webkit-text-stroke-width: .28em }
+.sfx { font-family: "Anek Devanagari", "Noto Sans Devanagari", sans-serif; line-height: 1.2; letter-spacing: 0; rotate: var(--a); scale: 0; z-index: 4 }
+.sfx.on { scale: 1; transition: scale .16s cubic-bezier(.2, 2.2, .4, 1) }
+
+/* The bar that stays on top */
+.bar { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--pad) + var(--line) + 6px); pointer-events: none }
+.bar > * { pointer-events: auto }
+.home { background: var(--ink); padding: 7px 9px }
+button { font: inherit; font-stretch: inherit; text-transform: inherit; cursor: pointer }
+.sound { min-height: 44px; padding: 0 1.1em; border: 0; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 13px }
+.hold { z-index: 6; left: 50%; bottom: calc(var(--under) + 5svh); translate: -50%; min-height: 60px; padding: .7em 1.5em; border: var(--line) solid var(--ink); border-radius: 99px; background: linear-gradient(var(--ink) 0 0) 0 0 / calc(var(--c, 0) * 100%) 100% no-repeat, var(--red); color: var(--paper); text-decoration: none; white-space: nowrap; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; animation: nudge 1.6s infinite }
+.black .hold { border-color: var(--paper) }
+.hold:active { animation: none; transform: scale(.94) }
+:focus-visible { outline: 4px solid var(--red); outline-offset: 4px; box-shadow: 0 0 0 4px var(--paper) }
+[hidden] { display: none !important }
+@keyframes nudge { 0%, 70%, 100% { transform: none } 78% { transform: scale(1.06) rotate(-1.5deg) } 86% { transform: scale(1.06) rotate(1.5deg) } }
+
+/* Cover: the mask comes at you until its black fills the screen */
+.mask { --h: min(84svh, 132vw); left: 50%; top: calc(47svh - var(--h) / 2); height: var(--h); width: auto; translate: -50%; transform-origin: 50% 26%; will-change: transform }
+#cover h1 { left: 0; right: 0; bottom: calc(var(--under) + 5svh); font-size: min(12.2vw, 36svh) }
+.hint { left: 50%; translate: -50%; bottom: calc(var(--under) + 1.2svh); color: var(--paper); font-size: 13px; animation: nudge 1.6s infinite }
+
+/* Cave: rings of ice, each at its own distance, grow as you walk. comic.js adds their mirrored copies and draws the snow */
+.arch, .arch img, .far, .dark, .flash { inset: 0; width: 100%; height: 100% }
+.arch, .far { transform-origin: 51% 50% }
+.arch, .far, .man { will-change: transform }
+.arch img { object-fit: cover }
+.flip img { transform: scaleX(-1) }
+.far img { position: absolute; left: 50%; top: 32%; width: min(8.5vw, 15svh); height: auto; translate: -50% -50% }
+.far img:first-child { left: 37%; top: 44% } .far img:last-child { left: 65%; top: 44% }
+.man { left: 50%; bottom: 0; height: 56%; width: auto; translate: -50%; transform-origin: 50% 9% }
+.dark { background: var(--ink) }
+.snow { inset: -600px 0 0; background: var(--snow); animation: snow 8s linear infinite }
+.snow.near { --fall: 900px; inset: -900px 0 0; background-size: 825px 900px; animation-duration: 5s }
+@keyframes snow { to { transform: translate3d(0, var(--fall, 600px), 0) } }
+
+/* Eyes */
+.strip { left: -3vw; right: -3vw; top: 50%; height: 34vw; max-height: 64svh; translate: 0 -50%; rotate: -1.6deg; overflow: hidden; border-block: var(--line) solid var(--paper); will-change: transform }
+.strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.strip .open { clip-path: inset(50% 0) }
+.on .open { clip-path: inset(0); transition: clip-path .16s steps(3) }
+.strip.two { display: none }
+
+/* Panels on paper, with gutters between them */
+.panel { inset: var(--pad) var(--pad) calc(var(--pad) + var(--under)); border: var(--line) solid var(--ink); overflow: hidden }
+.slab { background: var(--paper) url(img/slab.avif) 50% 100% / cover }
+.tub { width: min(23vw, 42svh); left: calc(50% + var(--i) * min(27vw, 50svh)); bottom: 19%; translate: -50%; padding: 0; border: 0; background: none; transition: transform .45s cubic-bezier(.5, -.2, .3, 1.2), opacity .3s }
+.tub img { width: 100%; height: auto; animation: bob 3s ease-in-out infinite alternate; animation-delay: calc(var(--i) * .7s) }
+.tub:nth-of-type(1) { --i: -1 } .tub:nth-of-type(2) { --i: 0 } .tub:nth-of-type(3) { --i: 1 }
+@media (hover: hover) { .tub:hover img { animation-duration: .5s } }
+.picked .tub { transform: translateY(130svh) rotate(24deg); pointer-events: none }
+.picked .tub.on { transform: translate(calc(var(--i) * -1 * min(27vw, 50svh)), -6svh) scale(1.28); z-index: 2 }
+.rays { left: 50%; top: 50%; width: max(150%, 150svh); translate: -50% -50%; aspect-ratio: 1; fill: var(--ink); opacity: 0; scale: 1.35 }
+.picked .rays { opacity: 1; scale: 1; transition: scale .25s steps(4) }
+@keyframes bob { from { transform: translateY(5%) } to { transform: translateY(-5%) } }
+
+/* Drink: two panels with a slanted gutter, sounds on one side and him on the other */
+/* --cut keeps the gutter just outside his picture, which is as wide as the panel is high (on phones, as high as it is wide) */
+.gulp { --w: calc(100vw - 2 * (var(--pad) + var(--line))); --h: calc(100svh - 2 * (var(--pad) + var(--line))); --cut: calc(50% + var(--w) / 2 - var(--h) * .955); background: var(--red) }
+.gulp > img:not(#mine) { right: 0; bottom: 0; height: 100%; width: auto; opacity: 0 }
+.gulp[data-f="0"] > img:nth-child(1), .gulp[data-f="1"] > img:nth-child(2), .gulp[data-f="2"] > img:nth-child(3) { opacity: 1 !important }
+.gulp::after { --l: calc(var(--line) + .5px); --g: calc(var(--pad) * .7); content: ""; position: absolute; inset: 0; background: linear-gradient(var(--turn, 95deg), var(--paper) var(--cut), var(--ink) calc(var(--cut) + 1px) calc(var(--cut) + var(--l)), var(--paper) calc(var(--cut) + var(--l) + 1px) calc(var(--cut) + var(--l) + var(--g)), var(--ink) calc(var(--cut) + var(--l) + var(--g) + 1px) calc(var(--cut) + 2 * var(--l) + var(--g)), #0000 calc(var(--cut) + 2 * var(--l) + var(--g) + 1px)) }
+#mine { z-index: 3; left: calc(var(--cut) / 2); bottom: 9%; height: 64%; width: auto; translate: -50%; rotate: -5deg; scale: 0 }
+#scoop.on + #mine { scale: 1; transition: scale .25s .1s cubic-bezier(.2, 1.7, .4, 1) }
+.gulp .sfx { color: var(--red); font-size: min(17vw, 33svh) }
+.gulp .sfx:nth-of-type(1) { left: 5%; top: 12% } .gulp .sfx:nth-of-type(2) { left: 18%; top: 36% } .gulp .sfx:nth-of-type(3) { left: 6%; top: 60% }
+
+/* Power up */
+.face img, .burst, .burst img, .bolts { inset: 0; width: 100%; height: 100% }
+.face { left: 50%; top: 5svh; height: 90svh; aspect-ratio: 4 / 5; margin-left: -36svh; border: var(--line) solid var(--paper); overflow: hidden; will-change: transform }
+.face img { position: absolute; object-fit: cover; opacity: 0 }
+.face[data-f="0"] > :nth-child(1), .face[data-f="1"] > :nth-child(2), .face[data-f="2"] > :nth-child(3) { opacity: 1 }
+.bolts { fill: var(--red); stroke: var(--ink); stroke-width: 6px; paint-order: stroke }
+.burst { visibility: hidden } .burst > * { position: absolute }
+.burst img { object-fit: cover; transform: scale(1.35) }
+.on > .burst { visibility: visible } .on > .face, .on > .bolts { visibility: hidden }
+.on > .burst img { transform: none; transition: transform .9s cubic-bezier(.1, .9, .2, 1) }
+.burst h2 { left: 0; right: 0; bottom: calc(var(--under) + 5svh); white-space: nowrap; font-size: min(11.8vw, 34svh); transform: scale(2.6); opacity: 0 }
+.on > .burst h2 { transform: none; opacity: 1; transition: transform .3s .42s cubic-bezier(.2, 1.4, .4, 1), opacity .05s .42s }
+.burst .sfx { left: 4%; top: 12%; font-size: clamp(64px, 11vw, 220px) }
+.on > .burst .sfx { scale: 1; transition: scale .2s .12s cubic-bezier(.2, 2.2, .4, 1) }
+.flash { background: var(--paper); opacity: 0; pointer-events: none }
+.on > .flash { animation: flash .32s steps(1) }
+@keyframes flash { 0% { opacity: 1 } 30% { opacity: 1; background: var(--red) } 60% { opacity: 1; background: var(--ink) } 80%, 100% { opacity: 0 } }
+
+#end { height: auto; content-visibility: visible; display: grid; justify-items: center; gap: 22px; padding: 16svh 20px calc(14svh + env(safe-area-inset-bottom)); background: var(--paper); text-align: center }
+#end .hold { position: static; translate: none; display: grid; place-items: center; touch-action: auto }
+
+@media (orientation: portrait) {
+  .far img { top: 27%; width: 20vw } .man { height: 48% }
+  .strip { top: 33%; height: 27svh } .strip img { object-position: 20% 50% }
+  .strip.two { display: block; top: 66%; rotate: 1.4deg } .strip.two img { object-position: 80% 50% }
+  .tub { width: 47vw; left: calc(50% + var(--l)); bottom: auto; top: var(--t) }
+  .tub:nth-of-type(1) { --l: -22vw; --t: 19% } .tub:nth-of-type(2) { --l: 20vw; --t: 39% } .tub:nth-of-type(3) { --l: -18vw; --t: 60% }
+  .picked .tub.on { transform: translate(calc(var(--l) * -1), calc(37svh - var(--t) * 1)) scale(1.5) }
+  .gulp { --turn: 175deg; --cut: calc(50% + var(--h) / 2 - var(--w) * 1.04 - 24px) } .gulp > img:not(#mine) { height: auto; width: 100% }
+  #mine { left: 70%; bottom: calc(100% - var(--cut) + 14px); height: auto; width: min(35vw, 19svh) }
+  .gulp .sfx { font-size: min(30vw, 15svh) } .gulp .sfx:nth-of-type(1) { top: 10% } .gulp .sfx:nth-of-type(2) { left: auto; right: 4%; top: 19% } .gulp .sfx:nth-of-type(3) { left: 12%; top: 29% }
+  .face { inset: 0; margin: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0 }
+  .burst h2 { white-space: normal; font-size: 23vw }
+}
+@media (prefers-reduced-motion: reduce) { .hold, .hint, .tub img, .snow, .on > .flash { animation: none } }
