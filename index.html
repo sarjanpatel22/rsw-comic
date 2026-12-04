@@ -4,89 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="only light">
-  <meta name="theme-color" content="#d4161e">
+  <meta name="theme-color" content="#760c16">
   <meta name="robots" content="noindex">
   <title>The Awakening | RSW Comics</title>
-  <meta name="description" content="An RSW comic you scroll, tap and hold.">
+  <meta name="description" content="An RSW comic you scroll, touch and hold.">
   <link rel="icon" href="img/logo.svg">
+  <link rel="preload" as="image" href="img/arm-a.avif">
+  <link rel="preload" as="image" href="img/cover.avif">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ.!&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ.!%26&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@125,800&text=%E0%A4%97%E0%A4%9F%E0%A4%A7%E0%A4%A1%E0%A4%BC%E0%A4%BE%E0%A4%AE!&display=swap">
-  <link rel="stylesheet" href="comic.css?v=1">
+  <link rel="stylesheet" href="comic.css?v=2">
 </head>
 <body>
   <header class="bar">
     <a class="home" href="https://sarjanpatel22.github.io/rsw-site-next/manga/#vault" aria-label="Back to RSW"><img src="img/logo.svg" alt="" width="30" height="39"></a>
     <button class="sound" type="button" aria-pressed="false">Sound off</button>
   </header>
+  <i class="mark" aria-hidden="true"></i>
 
   <main>
-    <section id="cover" style="--len:190" aria-label="Cover. A black samurai mask, split by a red crack.">
-      <div class="stage red">
-        <img class="mask" src="img/cover.avif" alt="" width="1024" height="1216" fetchpriority="high">
-        <h1><small>The</small> Awakening</h1>
-        <p class="hint">Scroll</p>
+    <section id="ice" style="--len:230" aria-label="A dark wall of ice. Two red eyes glow behind it, and a hand reaches out to touch it.">
+      <div class="stage deep">
+        <div class="inset"><img src="img/eyes-closed.avif" alt=""><img class="open" src="img/eyes-open.avif" alt=""></div>
+        <div class="hand"><img src="img/arm-a.avif" alt=""><img class="press" src="img/arm-b.avif" alt=""></div>
+        <p class="cap on">Something is in the ice.</p>
+        <p class="cap">It looks back.</p>
+        <button class="hold round" type="button">Hold &amp; move</button>
       </div>
     </section>
 
-    <section id="cave" style="--len:430" aria-label="A man walks alone through a giant ice cave, towards a red light.">
-      <div class="stage red">
-        <div class="far"><img src="img/tub-creatine.avif" alt=""><img src="img/tub-whey.avif" alt=""><img src="img/tub-hydrate.avif" alt=""></div>
-        <picture class="arch"><source media="(orientation:portrait)" srcset="img/end-p.avif"><img src="img/end-l.avif" alt=""></picture>
-        <picture class="arch"><source media="(orientation:portrait)" srcset="img/deep-p.avif"><img src="img/deep-l.avif" alt=""></picture>
-        <picture class="arch"><source media="(orientation:portrait)" srcset="img/ice-p.avif"><img src="img/ice-l.avif" alt=""></picture>
-        <i class="snow"></i>
-        <img class="man" src="img/man.avif" alt="">
-        <i class="snow near"></i>
-        <i class="dark"></i>
-        <p class="cap" data-on=".12 .38">Nobody comes this far.</p>
-        <p class="cap right" data-on=".5 .78">He did.</p>
+    <section id="step" class="page" aria-label="He takes one breath and steps inside.">
+      <div class="frame nave">
+        <canvas class="fill" data-still="nave"></canvas>
+        <i class="cross"></i>
+        <svg class="gem" viewBox="-14 -14 328 468" aria-hidden="true">
+          <clipPath id="g"><path d="M150 0 258 66 296 250 214 432 88 440 4 262 36 78Z"/></clipPath>
+          <path class="a" d="M150 0 258 66 296 250 214 432 88 440 4 262 36 78Z"/><path class="b" d="M150 0 258 66 296 250 214 432 88 440 4 262 36 78Z"/>
+          <g clip-path="url(#g)"><path class="c" d="M-20-20H320V460H-20Z"/><image data-drift="-16" href="img/shadow.avif" x="-40" y="52" width="380" height="516"/></g>
+          <path class="d" d="M150 0 258 66 296 250 214 432 88 440 4 262 36 78Z"/>
+        </svg>
       </div>
+      <p class="cap on">One breath, and he steps in.</p>
     </section>
 
-    <section id="eyes" style="--len:170" aria-label="His eyes snap open. They are red.">
-      <div class="stage black">
-        <div class="strip"><img src="img/eyes-closed.avif" alt=""><img class="open" src="img/eyes-open.avif" alt=""></div>
-        <div class="strip two"><img src="img/eyes-closed.avif" alt=""><img class="open" src="img/eyes-open.avif" alt=""></div>
-      </div>
-    </section>
-
-    <section id="pick" style="--len:230" aria-label="Three RSW tubs float above a slab of ice. Pick one.">
+    <section id="hall" style="--len:470" aria-label="Ink swallows the page. Behind it is a giant red hall of ice, with three coloured flames at the far end. He walks towards them.">
       <div class="stage paper">
-        <div class="panel slab">
-          <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
-          <button class="tub" type="button" data-name="Whey protein"><img src="img/tub-whey.avif" alt="Whey protein"></button>
-          <button class="tub" type="button" data-name="Creatine"><img src="img/tub-creatine.avif" alt="Creatine"></button>
-          <button class="tub" type="button" data-name="Hydration"><img src="img/tub-hydrate.avif" alt="Hydration"></button>
-          <p class="cap" data-on="0 2" aria-live="polite"><span id="picked">Pick one.</span></p>
-        </div>
+        <div class="slip eyes"><img src="img/eyes-open.avif" alt=""></div>
+        <img class="back" width="832" height="1216" loading="lazy" src="img/behind.avif" alt="">
+        <div class="slip foot"><img loading="lazy" src="img/step.avif" alt=""></div>
+        <p class="cap" data-on=".2 .36">Nobody has come this far.</p>
+        <p class="cap right" data-on=".74 1.1">Three flames were waiting.</p>
       </div>
     </section>
 
-    <section id="drink" style="--len:260" aria-label="He drinks it all, and his eyes light up.">
+    <section id="stone" class="page" aria-label="Three RSW tubs stand on a block of ice.">
+      <div class="frame altar"><canvas class="fill" data-still="stone" role="img" aria-label="Whey protein, creatine and hydration, on ice"></canvas></div>
+      <svg class="snow" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <img class="him" width="832" height="1216" data-drift="-9" loading="lazy" src="img/stand.avif" alt="">
+      <p class="cap on">Each one burns in its own colour.</p>
+    </section>
+
+    <section id="choose" style="--len:230" aria-label="Pick one of the three tubs.">
       <div class="stage paper">
-        <div class="panel gulp">
-          <img src="img/drink-1.avif" alt=""><img src="img/drink-2.avif" alt=""><img src="img/drink-3.avif" alt="">
-          <b class="sfx" lang="hi" style="--a:-12deg">गट</b><b class="sfx" lang="hi" style="--a:7deg">गट</b><b class="sfx" lang="hi" style="--a:-5deg">गट</b>
-          <p class="cap" id="scoop">One scoop.</p>
-          <img id="mine" src="img/tub-whey.avif" alt="">
-          <p class="cap right" id="hits">Then it hits.</p>
-        </div>
-        <button class="hold" type="button">Hold to drink</button>
+        <button class="jar" type="button" data-name="Whey protein" aria-label="Whey protein"><img loading="lazy" src="img/tub-whey.avif" alt=""></button>
+        <button class="jar" type="button" data-name="Creatine" aria-label="Creatine"><img loading="lazy" src="img/tub-creatine.avif" alt=""></button>
+        <button class="jar" type="button" data-name="Hydration" aria-label="Hydration"><img loading="lazy" src="img/tub-hydrate.avif" alt=""></button>
+        <p class="cap on" id="picked" aria-live="polite">Choose your power.</p>
       </div>
     </section>
 
-    <section id="power" style="--len:380" aria-label="The mask closes over his face. Red lightning. The ice shatters. Tap into your final form.">
+    <section id="pour" style="--len:250" aria-label="One scoop goes into the shaker, and the water takes its colour.">
       <div class="stage black">
-        <div class="face"><img src="img/face-1.avif" alt=""><img src="img/face-2.avif" alt=""><img src="img/face-3.avif" alt=""></div>
-        <svg class="bolts" aria-hidden="true"></svg>
-        <div class="burst">
-          <img src="img/burst.avif" alt="">
-          <b class="sfx" lang="hi" style="--a:-9deg">धड़ाम!</b>
-          <h2><small>Tap into your</small> Final form</h2>
+        <div class="panel red">
+          <svg class="cup" viewBox="150 0 700 1000" preserveAspectRatio="xMidYMax" aria-hidden="true">
+            <clipPath id="in"><path d="M372 470H630L604 946Q501 972 398 946Z"/></clipPath>
+            <path class="glass" d="M364 462H638L610 952Q501 982 392 952Z"/>
+            <g clip-path="url(#in)"><path class="drink"/></g>
+            <path class="marks" d="M560 560h44M568 640h30M552 720h44M560 800h30M546 880h44"/>
+            <path class="fall"/>
+            <path class="edge" d="M364 462H638L610 952Q501 982 392 952ZM352 440H650V472H352Z"/>
+            <image class="scoop" href="img/scoop-a.avif" x="-490" y="-60" width="1080" height="796"/><image class="scoop tip" href="img/scoop-b.avif" x="-490" y="-60" width="1080" height="796"/>
+          </svg>
+          <p class="cap on" id="scoop">One scoop.</p>
         </div>
+        <button class="hold round" type="button">Hold &amp; pour</button>
+      </div>
+    </section>
+
+    <section id="gulp" style="--len:260" aria-label="He drinks it all, and the colour climbs up from his feet.">
+      <div class="stage red">
+        <div class="him"><img loading="lazy" src="img/gulp.avif" alt=""><img class="tint" loading="lazy" data-tint="gulp" alt=""></div>
+        <div class="slip close"><img loading="lazy" src="img/drink-2.avif" alt=""></div>
+        <b class="sfx" lang="hi" style="--a:-12deg">गट</b><b class="sfx" lang="hi" style="--a:7deg">गट</b><b class="sfx" lang="hi" style="--a:-5deg">गट</b>
+        <p class="cap right" data-on=".62 1.1">Then it hits.</p>
+      </div>
+    </section>
+
+    <section id="rise" style="--len:330" aria-label="His eyes light up. He rises into the air in a beam of light.">
+      <div class="stage black">
+        <div class="slip eyes"><img loading="lazy" data-tint="eyes" alt=""></div>
+        <img class="him" width="1024" height="1216" loading="lazy" data-tint="float" alt="">
         <i class="flash"></i>
-        <button class="hold" type="button">Hold to power up</button>
+        <button class="hold round" type="button">Hold</button>
+      </div>
+    </section>
+
+    <section id="mask" class="page" aria-label="The mask closes over his face.">
+      <div class="frame three"><img loading="lazy" src="img/face-1.avif" alt=""></div>
+      <div class="frame three"><img loading="lazy" src="img/face-2.avif" alt=""></div>
+      <div class="frame three"><img loading="lazy" src="img/face-3.avif" alt=""></div>
+      <p class="cap on">He puts on the mask.</p>
+      <p class="cap on right">It was waiting for this.</p>
+    </section>
+
+    <section id="title" style="--len:400" aria-label="The ice breaks open to a red sky. The Awakening. Tap into your final form.">
+      <div class="stage red">
+        <h1><small>The</small> Awakening</h1>
+        <img class="him" width="832" height="1216" loading="lazy" data-tint="away" alt="">
+        <h2><small>Tap into your</small> Final form</h2>
       </div>
     </section>
 
@@ -96,6 +132,7 @@
       <a class="hold" href="https://sarjanpatel22.github.io/rsw-site-next/manga/#lab">Shop RSW</a>
     </section>
   </main>
-  <script src="comic.js?v=1"></script>
+  <script src="ink.js?v=2"></script>
+  <script src="comic.js?v=2"></script>
 </body>
 </html>
